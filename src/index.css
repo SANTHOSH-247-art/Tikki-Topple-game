@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Milonga&family=Nunito:wght@400;700;800&display=swap');
+
+:root {
+  /* Bright, illustrated color palette */
+  --bg-grass: #8bc34a;
+  --bg-sand: #e6c280;
+  --panel-bg: rgba(255, 255, 255, 0.9);
+  --panel-border: rgba(0, 0, 0, 0.1);
+  
+  --primary: #ff5722;
+  --primary-hover: #ff7043;
+  --text-main: #333333;
+  --text-muted: #666666;
+  
+  /* Bright glossy token colors directly from box art */
+  --color-p0: #e91e63; /* Pink/Red */
+  --color-p1: #2196f3; /* Bright Blue */
+  --color-p2: #8bc34a; /* Lime Green */
+  --color-p3: #ffeb3b; /* Bright Yellow */
+
+  font-family: 'Nunito', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background-color: #5d9cec; /* Sky blue base behind everything */
+  /* Vibrant Sand-to-Grass landscape gradient */
+  background-image: linear-gradient(180deg, #5c9945 0%, var(--bg-grass) 60%, var(--bg-sand) 95%, #d4a755 100%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Illustrated jungle leaves creeping from the sides */
+body::before, body::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; width: 30vw;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+body::before {
+  left: 0;
+  background: radial-gradient(circle at left center, #4caf50 0%, transparent 60%);
+}
+body::after {
+  right: 0;
+  background: radial-gradient(circle at right center, #388e3c 0%, transparent 60%);
+}
+
+#root {
+  width: 100%;
+  max-width: 1400px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: 'Milonga', cursive;
+}
+
+/* Playful Cartoon Buttons */
+button {
+  background: #ffffff;
+  border: 3px solid #333;
+  color: #333;
+  font-family: 'Nunito', inherit;
+  font-weight: 800;
+  font-size: 1.1rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #333;
+  transition: all 0.1s ease;
+  position: relative;
+  text-transform: uppercase;
+}
+
+button:hover:not(:disabled) {
+  background: #f0f0f0;
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #333;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 0px 0 #333;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: translateY(4px);
+  box-shadow: 0 0px 0 #333;
+  background: #ddd;
+}
+
+button.primary {
+  background: var(--primary);
+  color: white;
+  border: 3px solid #b33912;
+  box-shadow: 0 6px 0 #b33912;
+}
+
+button.primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  box-shadow: 0 3px 0 #b33912;
+  transform: translateY(3px);
+}
+
+button.primary:active:not(:disabled) {
+  box-shadow: 0 0px 0 #b33912;
+  transform: translateY(6px);
+}
+
+/* Bright panel windows */
+.glass-panel {
+  background: var(--panel-bg);
+  border: 4px solid #333;
+  border-radius: 20px;
+  box-shadow: 0 10px 0 rgba(0,0,0,0.15), 0 15px 30px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+/* Input fields */
+input {
+  background: #f5f5f5;
+  border: 3px solid #ccc;
+  color: #333;
+  padding: 0.8rem 1.2rem;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  outline: none;
+  transition: all 0.2s;
+}
+
+input:focus {
+  border-color: var(--primary);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 87, 34, 0.2);
+}
+
+.title-glow {
+  color: #e53935;
+  margin-bottom: 2rem;
+  text-align: center;
+  font-size: 5.5rem;
+  font-family: 'Milonga', cursive;
+  text-shadow: 
+    3px 3px 0 #fff,
+    -1px -1px 0 #fff,  
+     1px -1px 0 #fff,
+    -1px  1px 0 #fff,
+     1px  1px 0 #fff,
+    4px 6px 0 #333;
+  letter-spacing: 0.05em;
+  transform: rotate(-2deg);
+}
+
+/* Layout tools */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 0.5rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+
+/* Illustrated Stepping Stone styling */
+.rock-stone {
+  background: linear-gradient(145deg, #a4aab3 0%, #7e848f 100%);
+  border: 3px solid #3d424b;
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  box-shadow: inset -5px -10px 0 rgba(0,0,0,0.15), 0 5px 0 #3d424b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.5);
+  font-size: 1.2rem;
+  transition: all 0.2s;
+}
+
+/* Black line-art face pattern for the glossy tokens */
+.tiki-face-art {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  /* Generated Black Line Art Tiki Mask via URL-encoded SVG */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M20 20 h60 v60 h-60 z' fill='none' stroke='%23000' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M35 35 a5 5 0 0 1 10 0 M65 35 a5 5 0 0 0-10 0' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M50 45 v20' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M35 75 h30' stroke='%23000' stroke-width='6' stroke-linecap='square'/%3E%3Cpath d='M40 68 v14 M50 68 v14 M60 68 v14' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.9;
+  z-index: 10;
+}
+
+
+
+.shake {
+  animation: invalid-shake 0.3s ease-in-out;
+}
+@keyframes invalid-shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
